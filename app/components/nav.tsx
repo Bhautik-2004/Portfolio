@@ -2,76 +2,65 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "./theme-switch";
+import { AgentModeToggle } from "./agent-mode";
 import { metaData } from "../lib/config";
 
-const navItems = {
-  "/": { name: "Home" },
-  "/projects": { name: "Projects" },
-};
+const navItems = [
+  { href: "/", label: "Home", match: (p: string) => p === "/" },
+  {
+    href: "/content/all",
+    label: "Mind Garden",
+    icon: "🌱",
+    match: (p: string) => p.startsWith("/content") || p.startsWith("/blog"),
+  },
+  { href: "/projects", label: "Projects", match: (p: string) => p.startsWith("/projects") },
+  { href: "/photos", label: "Photos", match: (p: string) => p.startsWith("/photos") },
+];
 
 export function Navbar() {
-  const pathname = usePathname(); // current route
-  const isContentActive = pathname.startsWith("/content");
+  const pathname = usePathname();
 
   return (
-    <nav className="lg:mb-16 mb-12 py-5">
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
-        {/* Logo / Title */}
-        <div className="flex items-center">
-          <Link href="/" className="text-3xl font-semibold">
-            {metaData.title}
-          </Link>
-        </div>
-
-        {/* Navigation links */}
-        <div className="flex flex-row gap-4 mt-6 md:mt-0 md:ml-auto items-center relative">
-          {/* Home Link */}
-          <Link
-            href="/"
-            className={`transition-all flex align-middle relative
-              ${pathname === "/" ? "after:block after:h-[2px] after:bg-blue-500 after:absolute after:bottom-0 after:left-0 after:right-0" 
-                : "hover:text-neutral-800 dark:hover:text-neutral-200"
-              }
-            `}
-          >
-            Home
-          </Link>
-          
-          {/* Mind Garden Link */}
-          <Link
-            href="/content/all"
-            className="transition-all flex items-center gap-1 align-middle hover:text-neutral-800 dark:hover:text-neutral-200"
-          >
-            🌱 <span className={`relative ${isContentActive ? "after:block after:h-[2px] after:bg-blue-500 after:absolute after:bottom-0 after:left-0 after:right-0" : ""}`}>Mind Garden</span>
-          </Link>
-
-          {/* Projects Link */}
-          <Link
-            href="/projects"
-            className={`transition-all flex align-middle relative
-              ${pathname === "/projects" ? "after:block after:h-[2px] after:bg-blue-500 after:absolute after:bottom-0 after:left-0 after:right-0" 
-                : "hover:text-neutral-800 dark:hover:text-neutral-200"
-              }
-            `}
-          >
-            Projects
-          </Link>
-
-          {/* Photos Link */}
-          <Link
-            href="/photos"
-            className={`transition-all flex align-middle relative
-              ${pathname === "/photos" ? "after:block after:h-[2px] after:bg-blue-500 after:absolute after:bottom-0 after:left-0 after:right-0" 
-                : "hover:text-neutral-800 dark:hover:text-neutral-200"
-              }
-            `}
-          >
-            Photos
-          </Link>
-
-          <ThemeSwitch />
-        </div>
+    <header className="mb-12 lg:mb-16">
+      {/* Utility row: how you view the site, not where you go */}
+      <div className="flex items-center justify-between gap-4 pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <AgentModeToggle />
+        <ThemeSwitch />
       </div>
-    </nav>
+
+      {/* Identity + primary navigation */}
+      <div className="flex flex-col gap-4 pt-6 md:flex-row md:items-end md:justify-between md:gap-8">
+        <Link
+          href="/"
+          className="text-2xl md:text-3xl font-semibold tracking-tight leading-none"
+        >
+          {metaData.title}
+        </Link>
+
+        <nav aria-label="Main" className="-mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto no-scrollbar">
+          <ul className="flex items-center gap-5 md:gap-6 whitespace-nowrap">
+            {navItems.map((item) => {
+              const active = item.match(pathname);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`inline-flex items-center gap-1.5 py-1 text-[15px] transition-colors underline-offset-[6px] decoration-2 decoration-blue-500 ${
+                      active
+                        ? "text-neutral-900 dark:text-neutral-100 underline"
+                        : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                    }`}
+                  >
+                    {item.icon && <span aria-hidden="true">{item.icon}</span>}
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }

@@ -214,3 +214,10 @@ table {
          hover:border-neutral-400 dark:hover:border-neutral-600
          hover:bg-neutral-50 dark:hover:bg-neutral-800;
 }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

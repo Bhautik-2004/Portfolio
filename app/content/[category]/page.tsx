@@ -50,7 +50,11 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
   return {
     title: info.title,
-    description: info.description,
+    description: `${info.description} by Bhautik Vaghamshi.`,
+    alternates: {
+      canonical: `/content/${category}`,
+      types: { "text/markdown": `/content/${category}.md` },
+    },
   };
 }
 
