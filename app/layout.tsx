@@ -8,6 +8,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "./components/footer";
 import { ThemeProvider } from "./components/theme-switch";
 import { metaData } from "./lib/config";
+import { AgentModeProvider, AgentModeContent } from "./components/agent-mode";
 
 
 const inter = Inter({
@@ -73,6 +74,21 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  applicationName: metaData.name,
+  authors: [{ name: metaData.name, url: metaData.baseUrl }],
+  creator: metaData.name,
+  keywords: [
+    "Bhautik Vaghamshi",
+    "Bhautik",
+    "Vaghamshi",
+    "Machine Learning",
+    "Deep Learning",
+    "AI",
+    "portfolio",
+  ],
+  ...(metaData.googleSiteVerification
+    ? { verification: { google: metaData.googleSiteVerification } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -92,6 +108,7 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site index" />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -118,13 +135,15 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="flex-auto min-w-0 mt-2 md:mt-6 flex flex-col px-4 md:px-6 lg:px-0 max-w-[900px] w-full">
-            <Navbar />
-            {children}
-            <Footer />
-            <Analytics />
-            <SpeedInsights />
-          </main>
+          <AgentModeProvider>
+            <main className="flex-auto min-w-0 mt-2 md:mt-6 flex flex-col px-4 md:px-6 lg:px-0 max-w-[900px] w-full">
+              <Navbar />
+              <AgentModeContent>{children}</AgentModeContent>
+              <Footer />
+              <Analytics />
+              <SpeedInsights />
+            </main>
+          </AgentModeProvider>
         </ThemeProvider>
       </body>
     </html>

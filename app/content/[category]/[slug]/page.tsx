@@ -53,6 +53,11 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   return {
     title,
     description,
+    authors: [{ name: metaData.name, url: metaData.baseUrl }],
+    alternates: {
+      canonical: `/content/${category}/${slug}`,
+      types: { "text/markdown": `/content/${category}/${slug}.md` },
+    },
     openGraph: {
       title,
       description,

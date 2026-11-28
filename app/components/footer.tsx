@@ -10,7 +10,6 @@ import {
 import { TbMailFilled } from "react-icons/tb";
 import { metaData, socialLinks } from "app/lib/config";
 import { BlockMath } from "react-katex";
-import "katex/dist/katex.min.css";
 
 const YEAR = new Date().getFullYear();
 
@@ -66,13 +65,6 @@ export default function Footer() {
 
       {/* Social Links */}
       <SocialLinks />
-
-      {/* ML Signature */}
-      <div className="mt-2 text-xs">
-        <BlockMath
-          math={`\\hat{y} = f_{\\theta}(x), \\quad \\theta^{*} = \\arg\\min_{\\theta} \\, \\mathbb{E}_{(x,y) \\sim \\mathcal{D}} \\, \\mathcal{L}(f_{\\theta}(x), y)`}
-        />
-      </div>
 
       {/* Quote */}
       <div className="mt-3 text-[10px] italic text-neutral-600 dark:text-neutral-400">

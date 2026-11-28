@@ -1,10 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ImageGrid } from "app/components/image-grid";
+import { photos } from "app/lib/config";
 
 export const metadata: Metadata = {
   title: "Photos",
-  description: "My Photos",
+  description: "Photos of Bhautik Vaghamshi at events like GDG Ahmedabad 2025 and SSIP 2025.",
+  alternates: { canonical: "/photos", types: { "text/markdown": "/photos.md" } },
 };
 
 export default function Photos() {
@@ -14,11 +16,7 @@ export default function Photos() {
 
       <ImageGrid
         columns={2}
-        images={[
-          { src: "/photos/GDG-AHM-2025-1.jpeg", alt: "GDG Ahmedabad 2025" },
-          { src: "/photos/GDG-AHM-2025-2.jpeg", alt: "GDG Ahmedabad 2025" },
-          { src: "/photos/SSIP-2025.jpeg", alt: "SSIP 2025 Presentation" },
-        ]}
+        images={photos}
       />
     </section>
   );

@@ -1,21 +1,27 @@
 import { MetadataRoute } from "next";
-import { getBlogPosts } from "./lib/posts";
+import { getAllCategorizedPosts } from "./lib/posts";
 import { metaData } from "./lib/config";
 
-const BaseUrl = metaData.baseUrl.endsWith("/")
-  ? metaData.baseUrl
-  : `${metaData.baseUrl}/`;
+export default function sitemap(): MetadataRoute.Sitemap {
+  const today = new Date().toISOString().split("T")[0];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let blogs = getBlogPosts().map((post) => ({
-    url: `${BaseUrl}blog/${post.slug}`,
+  const routes = ["", "/projects", "/content/all", "/photos"].map((route) => ({
+    url: `${metaData.baseUrl}${route}`,
+    lastModified: today,
+    priority: route === "" ? 1 : 0.8,
+  }));
+
+  const categories = ["blog", "papers", "notes"].map((c) => ({
+    url: `${metaData.baseUrl}/content/${c}`,
+    lastModified: today,
+    priority: 0.6,
+  }));
+
+  const posts = getAllCategorizedPosts().map((post) => ({
+    url: `${metaData.baseUrl}/content/${post.category}/${post.slug}`,
     lastModified: post.metadata.publishedAt,
+    priority: 0.7,
   }));
 
-  let routes = ["", "blog", "projects", "photos"].map((route) => ({
-    url: `${BaseUrl}${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...routes, ...blogs];
+  return [...routes, ...categories, ...posts];
 }

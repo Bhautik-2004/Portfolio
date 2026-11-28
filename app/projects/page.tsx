@@ -4,7 +4,8 @@ import { projects } from "./project-data";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Nextfolio Projects",
+  description: "Machine Learning, Deep Learning and web development projects by Bhautik Vaghamshi.",
+  alternates: { canonical: "/projects", types: { "text/markdown": "/projects.md" } },
 };
 
 export default function Projects() {
