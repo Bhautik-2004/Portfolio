@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CustomMDX } from "app/components/mdx";
+import { getHeadings } from "app/lib/toc";
+import {
+  TableOfContents,
+  TableOfContentsInline,
+} from "app/components/table-of-contents";
 import { formatDate, getBlogPosts } from "app/lib/posts";
 import { metaData } from "app/lib/config";
 
@@ -63,8 +68,11 @@ export default async function Blog({ params }) {
     notFound();
   }
 
+  const headings = getHeadings(post.content);
+
   return (
-    <section>
+    <section className="relative">
+      <TableOfContents headings={headings} />
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -93,6 +101,7 @@ export default async function Blog({ params }) {
           {formatDate(post.metadata.publishedAt)}
         </p>
       </div>
+      <TableOfContentsInline headings={headings} />
       <article className="prose prose-quoteless prose-neutral dark:prose-invert max-w-full overflow-x-hidden">
         <CustomMDX source={post.content} />
       </article>

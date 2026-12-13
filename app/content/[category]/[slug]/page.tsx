@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { formatDate, getCategoryPosts } from "app/lib/posts";
 import { CustomMDX } from "app/components/mdx";
+import { getHeadings } from "app/lib/toc";
+import {
+  TableOfContents,
+  TableOfContentsInline,
+} from "app/components/table-of-contents";
 import { metaData } from "app/lib/config";
 
 const categories = ["books", "papers", "blog", "notes", "experiments"];
@@ -93,8 +98,11 @@ export default async function ContentPost({ params }: { params: Promise<{ catego
     notFound();
   }
 
+  const headings = getHeadings(post.content);
+
   return (
-    <section>
+    <section className="relative">
+      <TableOfContents headings={headings} />
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -132,6 +140,7 @@ export default async function ContentPost({ params }: { params: Promise<{ catego
           </p>
         </div>
       )}
+      <TableOfContentsInline headings={headings} />
       <article className="prose prose-neutral dark:prose-invert prose-quoteless max-w-none">
         <CustomMDX source={post.content} />
       </article>

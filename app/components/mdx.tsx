@@ -13,6 +13,7 @@ import remarkMath from "remark-math";
 import rehypePrettyCode from "rehype-pretty-code";
 // import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
+import { slugify } from "app/lib/toc";
 
 function CustomLink(props) {
   let href = props.href;
@@ -121,20 +122,18 @@ function Callout(props) {
   );
 }
 
-function slugify(str) {
-  return str
-    .toString()
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/&/g, "-and-")
-    .replace(/[^\w\-]+/g, "")
-    .replace(/\-\-+/g, "-");
+// Flatten heading children (which may include <code>, <em>, links...) to text.
+function toText(node): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(toText).join("");
+  if (React.isValidElement(node)) return toText((node.props as any).children);
+  return "";
 }
 
 function createHeading(level) {
   const Heading = ({ children }) => {
-    let slug = slugify(children);
+    let slug = slugify(toText(children));
     return React.createElement(
       `h${level}`,
       { id: slug, className: "group relative" },
