@@ -44,4 +44,6 @@ export const photos = [
   { src: "/photos/GDG-AHM-2025-1.jpeg", alt: "GDG Ahmedabad 2025" },
   { src: "/photos/GDG-AHM-2025-2.jpeg", alt: "GDG Ahmedabad 2025" },
   { src: "/photos/SSIP-2025.jpeg", alt: "SSIP 2025 Presentation" },
+  { src: "/photos/UDZ-1.jpeg", alt: "UDZ 2026" },
+  { src: "/photos/SSIP-2025.jpeg", alt: "UDZ 2026" },
 ];
