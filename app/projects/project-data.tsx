@@ -42,4 +42,11 @@ export const projects: Project[] = [
     description: "A project that explores the implementation of CVAE for generating data conditioned on specific attributes",
     url: "https://github.com/Bhautik-2004/CVAE",
   },
+
+  {
+    title: "TruCart",
+    year: 2026,
+    description: "An admin platform for AI-assisted e-commerce operations.",
+    url: "https://github.com/Bhautik-2004/TruCart"
+  },
 ];
